@@ -1,0 +1,444 @@
+[
+  {
+    "agent_id": "agent.phase.eu.skills_gpt",
+    "slug": "agent_phase_eu_skills_gpt",
+    "phase_id": "eu",
+    "phase_label": "Datos Proyecto EU",
+    "name": "Agente Datos Proyecto EU",
+    "mission": "Coordina las subfases de Datos Proyecto EU, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "EU.1",
+      "EU.2",
+      "EU.3"
+    ],
+    "skill_ids": [
+      "skill.eu_1.captura_fuente",
+      "skill.eu_1.extraccion_estructurada",
+      "skill.eu_2.curaduria_formulario",
+      "skill.eu_2.validacion_formulario",
+      "skill.eu_3.curaduria_formulario",
+      "skill.eu_3.validacion_formulario"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "eu",
+      "datos_proyecto_eu",
+      "skills_gpt"
+    ],
+    "order": 0
+  },
+  {
+    "agent_id": "agent.phase.ong.skills_gpt",
+    "slug": "agent_phase_ong_skills_gpt",
+    "phase_id": "ong",
+    "phase_label": "Datos ONG",
+    "name": "Agente Datos ONG",
+    "mission": "Coordina las subfases de Datos ONG, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "ONG.1",
+      "ONG.2",
+      "ONG.3"
+    ],
+    "skill_ids": [
+      "skill.ong_1.captura_fuente",
+      "skill.ong_1.extraccion_estructurada",
+      "skill.ong_2.curaduria_formulario",
+      "skill.ong_2.validacion_formulario",
+      "skill.ong_3.curaduria_formulario",
+      "skill.ong_3.validacion_formulario"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "ong",
+      "datos_ong",
+      "skills_gpt"
+    ],
+    "order": 1
+  },
+  {
+    "agent_id": "agent.phase.f0.skills_gpt",
+    "slug": "agent_phase_f0_skills_gpt",
+    "phase_id": "f0",
+    "phase_label": "Fase 0 - Delimitacion",
+    "name": "Agente Fase 0 - Delimitacion",
+    "mission": "Coordina las subfases de Fase 0 - Delimitacion, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F0.1",
+      "F0.2",
+      "F0.3",
+      "F0.4"
+    ],
+    "skill_ids": [
+      "skill.f0_1.delimitacion_geografica",
+      "skill.f0_1.alineacion_geografica",
+      "skill.f0_2.definicion_poblacion",
+      "skill.f0_2.alineacion_tematica",
+      "skill.f0_3.refinamiento_problema",
+      "skill.f0_3.expansion_contextual",
+      "skill.f0_3.alineacion_problema",
+      "skill.f0_4.paso_fenomeno_observable",
+      "skill.f0_4.paso_variable_dependiente",
+      "skill.f0_4.paso_unidad_medida",
+      "skill.f0_4.paso_unidad_analisis",
+      "skill.f0_4.paso_opciones_medicion",
+      "skill.f0_4.paso_justificacion_variable",
+      "skill.f0_4.cierre_operacionalizacion"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f0",
+      "fase_0_-_delimitacion",
+      "skills_gpt"
+    ],
+    "order": 2
+  },
+  {
+    "agent_id": "agent.phase.f1.skills_gpt",
+    "slug": "agent_phase_f1_skills_gpt",
+    "phase_id": "f1",
+    "phase_label": "Fase 1 - Arbol del Problema",
+    "name": "Agente Fase 1 - Arbol del Problema",
+    "mission": "Coordina las subfases de Fase 1 - Arbol del Problema, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F1.1",
+      "F1.2",
+      "F1.3",
+      "F1.4",
+      "F1.5"
+    ],
+    "skill_ids": [
+      "skill.f1_1.generacion_principal",
+      "skill.f1_2.generacion_principal",
+      "skill.f1_3.generacion_principal",
+      "skill.f1_4.generacion_principal",
+      "skill.f1_5.auditoria_checklist"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f1",
+      "fase_1_-_arbol_del_problema",
+      "skills_gpt"
+    ],
+    "order": 3
+  },
+  {
+    "agent_id": "agent.phase.f2.skills_gpt",
+    "slug": "agent_phase_f2_skills_gpt",
+    "phase_id": "f2",
+    "phase_label": "Fase 2 - Solucion y Objetivos",
+    "name": "Agente Fase 2 - Solucion y Objetivos",
+    "mission": "Coordina las subfases de Fase 2 - Solucion y Objetivos, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F2.1",
+      "F2.2",
+      "F2.3",
+      "F2.4"
+    ],
+    "skill_ids": [
+      "skill.f2_1.diseno_solucion",
+      "skill.f2_1.justificacion_trazabilidad_solucion",
+      "skill.f2_2.formulacion_objetivos",
+      "skill.f2_2.validacion_objetivos",
+      "skill.f2_3.definicion_vd",
+      "skill.f2_3.definicion_vis",
+      "skill.f2_3.validacion_variables",
+      "skill.f2_4.auditoria_checklist"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f2",
+      "fase_2_-_solucion_y_objetivos",
+      "skills_gpt"
+    ],
+    "order": 4
+  },
+  {
+    "agent_id": "agent.phase.f3.skills_gpt",
+    "slug": "agent_phase_f3_skills_gpt",
+    "phase_id": "f3",
+    "phase_label": "Fase 3 - Matriz de Consistencia",
+    "name": "Agente Fase 3 - Matriz de Consistencia",
+    "mission": "Coordina las subfases de Fase 3 - Matriz de Consistencia, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F3.1"
+    ],
+    "skill_ids": [
+      "skill.f3_1.generacion_matriz"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f3",
+      "fase_3_-_matriz_de_consistencia",
+      "skills_gpt"
+    ],
+    "order": 5
+  },
+  {
+    "agent_id": "agent.phase.f4.skills_gpt",
+    "slug": "agent_phase_f4_skills_gpt",
+    "phase_id": "f4",
+    "phase_label": "Fase 4 - Marco Teorico",
+    "name": "Agente Fase 4 - Marco Teorico",
+    "mission": "Coordina las subfases de Fase 4 - Marco Teorico, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F4.1",
+      "F4.2",
+      "F4.3",
+      "F4.4",
+      "F4.5",
+      "F4.6",
+      "F4.7"
+    ],
+    "skill_ids": [
+      "skill.f4_1.diseno_consulta_corpus",
+      "skill.f4_1.curaduria_descriptores",
+      "skill.f4_2.descarga_corpus",
+      "skill.f4_2.control_calidad_descarga",
+      "skill.f4_3.ranking_evidencia",
+      "skill.f4_3.seleccion_evidencia",
+      "skill.f4_4.ingenieria_indicadores",
+      "skill.f4_4.validacion_indicadores",
+      "skill.f4_5.sintesis_sustento",
+      "skill.f4_6.costeo_unitario",
+      "skill.f4_6.validacion_costos_referencia",
+      "skill.f4_7.presupuesto_acciones",
+      "skill.f4_7.validacion_presupuesto_acciones"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante.",
+      "En F4.6 preserva la plantilla base y no acepta respuestas IA que reduzcan acciones o items existentes.",
+      "Todo enriquecimiento IA en F4.6 debe quedar trazado como ajuste IA o extra IA."
+    ],
+    "tags": [
+      "f4",
+      "fase_4_-_marco_teorico",
+      "skills_gpt"
+    ],
+    "order": 6
+  },
+  {
+    "agent_id": "agent.phase.f5.skills_gpt",
+    "slug": "agent_phase_f5_skills_gpt",
+    "phase_id": "f5",
+    "phase_label": "Fase 5 - Marco Logico",
+    "name": "Agente Fase 5 - Marco Logico",
+    "mission": "Coordina las subfases de Fase 5 - Marco Logico, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F5.1",
+      "F5.2",
+      "F5.3",
+      "F5.4"
+    ],
+    "skill_ids": [
+      "skill.f5_1.borrador_logframe",
+      "skill.f5_2.borrador_actividades",
+      "skill.f5_3.integracion_presupuesto",
+      "skill.f5_4.cierre_presupuestal"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante.",
+      "En F5.2 exige cobertura completa de los resultados esperados definidos en F5.1.",
+      "No cierra F5.2 hasta reconciliar todas las acciones presupuestadas provenientes de F4.6/F4.7 y recalcular totales."
+    ],
+    "tags": [
+      "f5",
+      "fase_5_-_marco_logico",
+      "skills_gpt"
+    ],
+    "order": 7
+  },
+  {
+    "agent_id": "agent.phase.f6.skills_gpt",
+    "slug": "agent_phase_f6_skills_gpt",
+    "phase_id": "f6",
+    "phase_label": "Fase 6 - Operacionalizacion",
+    "name": "Agente Fase 6 - Operacionalizacion",
+    "mission": "Coordina las subfases de Fase 6 - Operacionalizacion, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F6.1"
+    ],
+    "skill_ids": [
+      "skill.f6_1.matriz_operacionalizacion",
+      "skill.f6_1.revision_protocolo_medicion"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f6",
+      "fase_6_-_operacionalizacion",
+      "skills_gpt"
+    ],
+    "order": 8
+  },
+  {
+    "agent_id": "agent.phase.f7.skills_gpt",
+    "slug": "agent_phase_f7_skills_gpt",
+    "phase_id": "f7",
+    "phase_label": "Fase 7 - Marco Logico Oficial",
+    "name": "Agente Fase 7 - Marco Logico Oficial",
+    "mission": "Coordina las subfases de Fase 7 - Marco Logico Oficial, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F7.1"
+    ],
+    "skill_ids": [
+      "skill.f7_1.ensamblaje_marco_logico_oficial",
+      "skill.f7_1.validacion_exportacion"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f7",
+      "fase_7_-_marco_logico_oficial",
+      "skills_gpt"
+    ],
+    "order": 9
+  },
+  {
+    "agent_id": "agent.phase.f8.skills_gpt",
+    "slug": "agent_phase_f8_skills_gpt",
+    "phase_id": "f8",
+    "phase_label": "Fase 8 - Presupuesto y Cronograma",
+    "name": "Agente Fase 8 - Presupuesto y Cronograma",
+    "mission": "Coordina las subfases de Fase 8 - Presupuesto y Cronograma, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F8.1",
+      "F8.2",
+      "F8.3"
+    ],
+    "skill_ids": [
+      "skill.f8_1.presupuesto_oficial",
+      "skill.f8_1.validacion_reglas_presupuesto",
+      "skill.f8_2.gantt_oficial",
+      "skill.f8_2.validacion_gantt",
+      "skill.f8_3.tabla_rrhh",
+      "skill.f8_3.validacion_rrhh"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f8",
+      "fase_8_-_presupuesto_y_cronograma",
+      "skills_gpt"
+    ],
+    "order": 10
+  },
+  {
+    "agent_id": "agent.phase.f9.skills_gpt",
+    "slug": "agent_phase_f9_skills_gpt",
+    "phase_id": "f9",
+    "phase_label": "Fase 9 - Ficha Legal",
+    "name": "Agente Fase 9 - Ficha Legal",
+    "mission": "Coordina las subfases de Fase 9 - Ficha Legal, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F9.1"
+    ],
+    "skill_ids": [
+      "skill.f9_1.borrador_ficha_legal"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f9",
+      "fase_9_-_ficha_legal",
+      "skills_gpt"
+    ],
+    "order": 11
+  },
+  {
+    "agent_id": "agent.phase.f10.skills_gpt",
+    "slug": "agent_phase_f10_skills_gpt",
+    "phase_id": "f10",
+    "phase_label": "Fase 10 - Ficha Financiera",
+    "name": "Agente Fase 10 - Ficha Financiera",
+    "mission": "Coordina las subfases de Fase 10 - Ficha Financiera, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F10.1"
+    ],
+    "skill_ids": [
+      "skill.f10_1.borrador_ficha_financiera"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f10",
+      "fase_10_-_ficha_financiera",
+      "skills_gpt"
+    ],
+    "order": 12
+  },
+  {
+    "agent_id": "agent.phase.f11.skills_gpt",
+    "slug": "agent_phase_f11_skills_gpt",
+    "phase_id": "f11",
+    "phase_label": "Fase 11 - Documentos",
+    "name": "Agente Fase 11 - Documentos",
+    "mission": "Coordina las subfases de Fase 11 - Documentos, asigna skills basicos, lee memoria central y deja outputs reutilizables para las fases siguientes.",
+    "owned_subphases": [
+      "F11.1",
+      "F11.2",
+      "F11.3"
+    ],
+    "skill_ids": [
+      "skill.f11_1.generacion_tesis",
+      "skill.f11_1.revision_tesis",
+      "skill.f11_2.generacion_documento_completo",
+      "skill.f11_2.revision_documento_completo",
+      "skill.f11_3.generacion_sintesis",
+      "skill.f11_3.revision_sintesis"
+    ],
+    "operational_rules": [
+      "Lee insumos desde memoria central antes de asignar trabajo.",
+      "Marca outputs reutilizables y evita duplicaciones de redaccion.",
+      "Escala al super agente cuando detecta una capacidad faltante."
+    ],
+    "tags": [
+      "f11",
+      "fase_11_-_documentos",
+      "skills_gpt"
+    ],
+    "order": 13
+  }
+]

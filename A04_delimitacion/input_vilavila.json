@@ -1,0 +1,17 @@
+{
+  "pais": "Bolivia",
+  "departamento": "Cochabamba",
+  "provincia": "Arze",
+  "municipio": "Vila Vila y Sivingani",
+  "zona": "Comunidades rurales de Vila Vila y Sivingani, provincia Arze, departamento de Cochabamba",
+  "coordenadas": "Latitud: -17.8, Longitud: -65.5 (aproximado)",
+  "poblacion_total": "5000",
+  "beneficiarios_directos": "800",
+  "beneficiarios_indirectos": "2500",
+  "porcentaje_mujeres": "52",
+  "rango_edad": "Todas las edades, con enfasis en familias campesinas productoras",
+  "criterios_seleccion": "Familias campesinas dedicadas a la produccion agropecuaria en condiciones de vulnerabilidad climatica e inseguridad alimentaria en Vila Vila y Sivingani",
+  "problema_usuario": "La limitada produccion agropecuaria sostenible y la inseguridad alimentaria de las familias campesinas de Vila Vila y Sivingani, provocadas por la degradacion del suelo, la restriccion hidrica, la vulnerabilidad climatica y la escasa diversificacion productiva",
+  "problema_corto": "La limitada produccion agropecuaria sostenible y la inseguridad alimentaria de las familias campesinas de Vila Vila y Sivingani",
+  "problema_ampliado": "La limitada produccion agropecuaria sostenible y la inseguridad alimentaria de las familias campesinas de Vila Vila y Sivingani, provocadas por la degradacion del suelo, la restriccion hidrica, la vulnerabilidad climatica y la escasa diversificacion productiva, generan desnutricion cronica, migracion rural y deterioro progresivo de los medios de vida tradicionales"
+}

@@ -1,0 +1,1258 @@
+{
+  "summary": {
+    "subphases": 41,
+    "skills": 75,
+    "agents": 14,
+    "profiles": 3
+  },
+  "subphases": [
+    {
+      "catalog_id": "EU.1",
+      "phase_id": "eu",
+      "title": "EU.1 — Fuente + IA",
+      "objective": "Capturar la fuente de convocatoria y dejarla lista para extraccion estructurada.",
+      "reads": [],
+      "writes": [
+        "datos.eu.fuente_texto"
+      ],
+      "capabilities": [
+        "alineacion_ue",
+        "fuente_convocatoria"
+      ],
+      "skill_tokens": [
+        "capture_source",
+        "extract_source"
+      ],
+      "mapped_block_ids": [
+        "eu.fuente"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_eu_fuente.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 0
+    },
+    {
+      "catalog_id": "EU.2",
+      "phase_id": "eu",
+      "title": "EU.2 — Datos Proyecto",
+      "objective": "Curar los datos operativos y de elegibilidad del proyecto EU.",
+      "reads": [
+        "datos.eu.fuente_texto"
+      ],
+      "writes": [
+        "datos.eu.datos"
+      ],
+      "capabilities": [
+        "alineacion_ue",
+        "datos_convocatoria"
+      ],
+      "skill_tokens": [
+        "curate_form",
+        "validate_form"
+      ],
+      "mapped_block_ids": [
+        "eu.datos"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_eu_datos.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 1
+    },
+    {
+      "catalog_id": "EU.3",
+      "phase_id": "eu",
+      "title": "EU.3 — Lineamientos",
+      "objective": "Formalizar criterios, prioridades y restricciones de la convocatoria.",
+      "reads": [
+        "datos.eu.fuente_texto"
+      ],
+      "writes": [
+        "datos.eu.lineamientos",
+        "datos.eu.condiciones_formateadas"
+      ],
+      "capabilities": [
+        "alineacion_ue",
+        "restricciones",
+        "condiciones_formateadas"
+      ],
+      "skill_tokens": [
+        "curate_form",
+        "validate_form"
+      ],
+      "mapped_block_ids": [
+        "eu.lineamientos"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_eu_lineamientos.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 2
+    },
+    {
+      "catalog_id": "ONG.1",
+      "phase_id": "ong",
+      "title": "ONG.1 — Fuente + IA",
+      "objective": "Capturar documentos institucionales de la ONG para extraccion automatica.",
+      "reads": [],
+      "writes": [
+        "datos.ong.fuente_texto"
+      ],
+      "capabilities": [
+        "datos_ong",
+        "fuente_institucional"
+      ],
+      "skill_tokens": [
+        "capture_source",
+        "extract_source"
+      ],
+      "mapped_block_ids": [
+        "ong.fuente"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_ong_fuente.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 3
+    },
+    {
+      "catalog_id": "ONG.2",
+      "phase_id": "ong",
+      "title": "ONG.2 — Datos ONG",
+      "objective": "Curar la ficha institucional principal de la ONG.",
+      "reads": [
+        "datos.ong.fuente_texto"
+      ],
+      "writes": [
+        "datos.ong.datos"
+      ],
+      "capabilities": [
+        "datos_ong",
+        "perfil_institucional"
+      ],
+      "skill_tokens": [
+        "curate_form",
+        "validate_form"
+      ],
+      "mapped_block_ids": [
+        "ong.datos"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_ong_datos.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 4
+    },
+    {
+      "catalog_id": "ONG.3",
+      "phase_id": "ong",
+      "title": "ONG.3 — Representante Legal",
+      "objective": "Formalizar los datos del representante legal sin inventar identidad.",
+      "reads": [
+        "datos.ong.fuente_texto"
+      ],
+      "writes": [
+        "datos.ong.representante"
+      ],
+      "capabilities": [
+        "datos_ong",
+        "representacion_legal"
+      ],
+      "skill_tokens": [
+        "curate_form",
+        "validate_form"
+      ],
+      "mapped_block_ids": [
+        "ong.representante"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_ong_representante.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 5
+    },
+    {
+      "catalog_id": "F0.1",
+      "phase_id": "f0",
+      "title": "F0.1 — Donde",
+      "objective": "Delimitar el ambito geografico de la intervencion y su encaje territorial.",
+      "reads": [
+        "datos.eu.datos",
+        "datos.eu.lineamientos"
+      ],
+      "writes": [
+        "proyecto.pais",
+        "datos.f0.departamento",
+        "datos.f0.provincia",
+        "datos.f0.canton",
+        "datos.f0.donde"
+      ],
+      "capabilities": [
+        "formulacion_proyecto",
+        "delimitacion",
+        "territorio"
+      ],
+      "skill_tokens": [
+        "define_geo_scope",
+        "validate_geo_alignment"
+      ],
+      "mapped_block_ids": [
+        "f0.donde"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f0_donde.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 6
+    },
+    {
+      "catalog_id": "F0.2",
+      "phase_id": "f0",
+      "title": "F0.2 — Con Quien/Que",
+      "objective": "Definir poblacion objetivo, beneficiarios y enfoque tematico.",
+      "reads": [
+        "datos.eu.datos",
+        "datos.eu.lineamientos"
+      ],
+      "writes": [
+        "datos.f0.quien_que"
+      ],
+      "capabilities": [
+        "formulacion_proyecto",
+        "beneficiarios",
+        "enfoque"
+      ],
+      "skill_tokens": [
+        "define_target_scope",
+        "validate_target_alignment"
+      ],
+      "mapped_block_ids": [
+        "f0.quien"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f0_quien.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 7
+    },
+    {
+      "catalog_id": "F0.3",
+      "phase_id": "f0",
+      "title": "F0.3 — Problema",
+      "objective": "Refinar el problema central, ampliarlo y alinearlo con el marco de postulacion.",
+      "reads": [
+        "datos.f0.donde",
+        "datos.f0.quien_que",
+        "datos.eu.datos",
+        "datos.eu.lineamientos"
+      ],
+      "writes": [
+        "datos.f0.problema",
+        "datos.f0.problema_ampliado"
+      ],
+      "capabilities": [
+        "formulacion_proyecto",
+        "problema",
+        "alineacion_ue"
+      ],
+      "skill_tokens": [
+        "refine_problem",
+        "expand_problem",
+        "align_problem"
+      ],
+      "mapped_block_ids": [
+        "f0.problema"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f0_problema.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 8
+    },
+    {
+      "catalog_id": "F0.4",
+      "phase_id": "f0",
+      "title": "F0.4 — Operacionalizacion",
+      "objective": "Traducir el problema a una variable dependiente principal medible en pasos secuenciales.",
+      "reads": [
+        "datos.f0.problema",
+        "datos.f0.problema_ampliado",
+        "datos.f0.donde",
+        "datos.f0.quien_que"
+      ],
+      "writes": [
+        "datos.f0.fenomeno_observable",
+        "datos.f0.variable_dependiente_principal",
+        "datos.f0.unidad_medida",
+        "datos.f0.unidad_analisis",
+        "datos.f0.opciones_medicion",
+        "datos.f0.justificacion_variable"
+      ],
+      "capabilities": [
+        "operacionalizacion",
+        "medicion",
+        "linea_base"
+      ],
+      "skill_tokens": [
+        "op_step_fenomeno",
+        "op_step_vdp",
+        "op_step_medida",
+        "op_step_analisis",
+        "op_step_opciones",
+        "op_step_justificacion",
+        "op_validate"
+      ],
+      "mapped_block_ids": [
+        "f0.operacionalizacion"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f0_operacionalizacion.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 9
+    },
+    {
+      "catalog_id": "F1.1",
+      "phase_id": "f1",
+      "title": "F1.1 — Causas Directas",
+      "objective": "Identificar causas directas observables y sin contaminar con soluciones.",
+      "reads": [
+        "datos.f0.problema",
+        "datos.f0.problema_ampliado",
+        "datos.f0.variable_dependiente_principal"
+      ],
+      "writes": [
+        "datos.f1.causas_directas"
+      ],
+      "capabilities": [
+        "arbol_problema",
+        "causalidad"
+      ],
+      "skill_tokens": [
+        "generate_single"
+      ],
+      "mapped_block_ids": [
+        "f1.causas_directas"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f1_causas_directas.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 10
+    },
+    {
+      "catalog_id": "F1.2",
+      "phase_id": "f1",
+      "title": "F1.2 — Causas Estructurales",
+      "objective": "Identificar causas estructurales subyacentes a las causas directas.",
+      "reads": [
+        "datos.f1.causas_directas"
+      ],
+      "writes": [
+        "datos.f1.causas_estructurales"
+      ],
+      "capabilities": [
+        "arbol_problema",
+        "causalidad"
+      ],
+      "skill_tokens": [
+        "generate_single"
+      ],
+      "mapped_block_ids": [
+        "f1.causas_estructurales"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f1_causas_estructurales.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 11
+    },
+    {
+      "catalog_id": "F1.3",
+      "phase_id": "f1",
+      "title": "F1.3 — Consecuencias Directas",
+      "objective": "Identificar consecuencias directas consistentes con el problema central.",
+      "reads": [
+        "datos.f0.problema"
+      ],
+      "writes": [
+        "datos.f1.consecuencias_directas"
+      ],
+      "capabilities": [
+        "arbol_problema",
+        "consecuencias"
+      ],
+      "skill_tokens": [
+        "generate_single"
+      ],
+      "mapped_block_ids": [
+        "f1.consecuencias_directas"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f1_consecuencias_directas.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 12
+    },
+    {
+      "catalog_id": "F1.4",
+      "phase_id": "f1",
+      "title": "F1.4 — Consecuencias Sistemicas",
+      "objective": "Elevar las consecuencias directas a efectos sistemicos verificables.",
+      "reads": [
+        "datos.f1.consecuencias_directas"
+      ],
+      "writes": [
+        "datos.f1.consecuencias_sistemicas"
+      ],
+      "capabilities": [
+        "arbol_problema",
+        "consecuencias"
+      ],
+      "skill_tokens": [
+        "generate_single"
+      ],
+      "mapped_block_ids": [
+        "f1.consecuencias_sistemicas"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f1_consecuencias_sistemicas.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 13
+    },
+    {
+      "catalog_id": "F1.5",
+      "phase_id": "f1",
+      "title": "F1.5 — Checklist Calidad",
+      "objective": "Auditar la calidad del arbol del problema antes de avanzar.",
+      "reads": [
+        "datos.f0.problema",
+        "datos.f0.donde",
+        "datos.f0.quien_que",
+        "datos.f1.causas_directas",
+        "datos.f1.causas_estructurales",
+        "datos.f1.consecuencias_directas",
+        "datos.f1.consecuencias_sistemicas"
+      ],
+      "writes": [
+        "datos.f1.checklist"
+      ],
+      "capabilities": [
+        "arbol_problema",
+        "gate"
+      ],
+      "skill_tokens": [
+        "audit_checklist"
+      ],
+      "mapped_block_ids": [
+        "f1.checklist"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f1_checklist.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 14
+    },
+    {
+      "catalog_id": "F2.1",
+      "phase_id": "f2",
+      "title": "F2.1 — Propuesta de Solucion",
+      "objective": "Disenar la solucion final, justificarla y mapearla contra causas.",
+      "reads": [
+        "datos.f1.causas_directas",
+        "datos.f1.causas_estructurales",
+        "datos.f0.problema_ampliado"
+      ],
+      "writes": [
+        "datos.f2.solucion_ia_mejorada",
+        "datos.f2.soluciones_alternativas",
+        "datos.f2.solucion_final_texto",
+        "datos.f2.solucion_justificacion",
+        "datos.f2.solucion_trazabilidad"
+      ],
+      "capabilities": [
+        "solucion",
+        "trazabilidad",
+        "formulacion_proyecto"
+      ],
+      "skill_tokens": [
+        "design_solution",
+        "justify_trace_solution"
+      ],
+      "mapped_block_ids": [
+        "f2.solucion"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f2_solucion.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 15
+    },
+    {
+      "catalog_id": "F2.2",
+      "phase_id": "f2",
+      "title": "F2.2 — Objetivos",
+      "objective": "Construir OG y OEs como resultados trazables y medibles.",
+      "reads": [
+        "datos.f2.solucion_final_texto",
+        "datos.f0.variable_dependiente_principal",
+        "datos.f1.causas_directas",
+        "datos.f1.causas_estructurales"
+      ],
+      "writes": [
+        "datos.f2.og_final",
+        "datos.f2.oes_finales",
+        "datos.f2.oes_trazabilidad",
+        "datos.f2.oes_justificacion"
+      ],
+      "capabilities": [
+        "objetivos",
+        "resultados",
+        "hipotesis_causal"
+      ],
+      "skill_tokens": [
+        "formulate_objectives",
+        "trace_validate_objectives"
+      ],
+      "mapped_block_ids": [
+        "f2.objetivos"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f2_objetivos.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 16
+    },
+    {
+      "catalog_id": "F2.3",
+      "phase_id": "f2",
+      "title": "F2.3 — Variables",
+      "objective": "Formalizar la VD y las VIs con indicadores, unidades y fuentes.",
+      "reads": [
+        "datos.f0.variable_dependiente_principal",
+        "datos.f0.unidad_medida",
+        "datos.f2.oes_finales"
+      ],
+      "writes": [
+        "datos.f2.vd_nombre",
+        "datos.f2.vd_definicion",
+        "datos.f2.vd_indicador",
+        "datos.f2.vd_unidad",
+        "datos.f2.vd_fuente",
+        "datos.f2.variables_independientes"
+      ],
+      "capabilities": [
+        "variables",
+        "operacionalizacion",
+        "medibilidad"
+      ],
+      "skill_tokens": [
+        "define_vd",
+        "define_vis",
+        "validate_variables"
+      ],
+      "mapped_block_ids": [
+        "f2.variables"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f2_variables.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 17
+    },
+    {
+      "catalog_id": "F2.4",
+      "phase_id": "f2",
+      "title": "F2.4 — Checklist F2",
+      "objective": "Auditar coherencia entre solucion, objetivos y variables.",
+      "reads": [
+        "datos.f2.solucion_final_texto",
+        "datos.f2.og_final",
+        "datos.f2.oes_finales",
+        "datos.f2.vd_nombre",
+        "datos.f2.variables_independientes"
+      ],
+      "writes": [
+        "datos.f2.checklist"
+      ],
+      "capabilities": [
+        "gate",
+        "coherencia"
+      ],
+      "skill_tokens": [
+        "audit_checklist"
+      ],
+      "mapped_block_ids": [
+        "f2.checklist"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f2_checklist.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 18
+    },
+    {
+      "catalog_id": "F3.1",
+      "phase_id": "f3",
+      "title": "F3.1 — Matriz de Consistencia",
+      "objective": "Construir la matriz de consistencia logica del estudio/proyecto.",
+      "reads": [
+        "datos.f0.problema",
+        "datos.f2.og_final",
+        "datos.f2.oes_finales",
+        "datos.f2.vd_nombre",
+        "datos.f2.variables_independientes"
+      ],
+      "writes": [
+        "datos.f3.matriz_consistencia"
+      ],
+      "capabilities": [
+        "matriz",
+        "hipotesis_causal",
+        "consistencia"
+      ],
+      "skill_tokens": [
+        "generate_matrix"
+      ],
+      "mapped_block_ids": [
+        "f3.matriz_consistencia"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f3_matriz.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 19
+    },
+    {
+      "catalog_id": "F4.1",
+      "phase_id": "f4",
+      "title": "F4.1 — Corpus Antecedentes",
+      "objective": "Disenar el corpus bibliografico y sus ecuaciones de busqueda.",
+      "reads": [
+        "datos.f0.problema_ampliado",
+        "datos.f2.vd_nombre",
+        "datos.f2.variables_independientes"
+      ],
+      "writes": [
+        "datos.f4.antecedentes"
+      ],
+      "capabilities": [
+        "marco_teorico",
+        "corpus"
+      ],
+      "skill_tokens": [
+        "design_queries",
+        "curate_descriptors"
+      ],
+      "mapped_block_ids": [
+        "f4.antecedentes"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f4_antecedentes.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 20
+    },
+    {
+      "catalog_id": "F4.2",
+      "phase_id": "f4",
+      "title": "F4.2 — Descarga PDFs",
+      "objective": "Descargar y controlar la calidad del corpus documental en PDF.",
+      "reads": [
+        "datos.f4.antecedentes"
+      ],
+      "writes": [
+        "datos.f4.corpus_dir",
+        "datos.f4.corpus_manifest",
+        "datos.f4.descarga_stats"
+      ],
+      "capabilities": [
+        "marco_teorico",
+        "corpus",
+        "descarga"
+      ],
+      "skill_tokens": [
+        "download_corpus",
+        "verify_download_quality"
+      ],
+      "mapped_block_ids": [],
+      "source_refs": [
+        "src/formulador/services/corpus_downloader_service.py",
+        "tests/test_fase42_fuentes_descarga.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 21
+    },
+    {
+      "catalog_id": "F4.3",
+      "phase_id": "f4",
+      "title": "F4.3 — Ranking Top-5",
+      "objective": "Rankear evidencia aplicada y seleccionar los mejores antecedentes.",
+      "reads": [
+        "datos.f4.corpus_dir",
+        "datos.f4.corpus_manifest",
+        "datos.f2.og_final",
+        "datos.f2.oes_finales"
+      ],
+      "writes": [
+        "datos.f4.ranking_top5",
+        "datos.f4.selecciones_vi"
+      ],
+      "capabilities": [
+        "marco_teorico",
+        "ranking",
+        "evidencia_aplicada"
+      ],
+      "skill_tokens": [
+        "rank_evidence",
+        "select_top_evidence"
+      ],
+      "mapped_block_ids": [],
+      "source_refs": [
+        "src/formulador/services/fase43_ranking_service.py",
+        "tests/test_fase43_ranking.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 22
+    },
+    {
+      "catalog_id": "F4.4",
+      "phase_id": "f4",
+      "title": "F4.4 — Indicadores Ejecucion",
+      "objective": "Construir indicadores de impacto, resultado y seguimiento.",
+      "reads": [
+        "datos.f2.og_final",
+        "datos.f2.oes_finales",
+        "datos.f2.variables_independientes"
+      ],
+      "writes": [
+        "datos.f4.indicadores"
+      ],
+      "capabilities": [
+        "marco_teorico",
+        "indicadores",
+        "linea_base",
+        "medicion_final"
+      ],
+      "skill_tokens": [
+        "engineer_indicators",
+        "validate_indicators"
+      ],
+      "mapped_block_ids": [
+        "f4.indicadores"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f4_indicadores.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 23
+    },
+    {
+      "catalog_id": "F4.5",
+      "phase_id": "f4",
+      "title": "F4.5 — Sustento Tecnico",
+      "objective": "Sintetizar el sustento teorico y empirico de cada accion propuesta.",
+      "reads": [
+        "datos.f4.indicadores",
+        "datos.f4.selecciones_vi"
+      ],
+      "writes": [
+        "datos.f4.sustento"
+      ],
+      "capabilities": [
+        "marco_teorico",
+        "sustento"
+      ],
+      "skill_tokens": [
+        "synthesize_sustento"
+      ],
+      "mapped_block_ids": [
+        "f4.sustento"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f4_sustento.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 24
+    },
+    {
+      "catalog_id": "F4.6",
+      "phase_id": "f4",
+      "title": "F4.6 — Costos Unitarios Acciones",
+      "objective": "Costear cada accion con referencias reales y desglose unitario.",
+      "reads": [
+        "datos.f4.sustento",
+        "datos.f2.variables_independientes"
+      ],
+      "writes": [
+        "datos.f4.costos_unitarios"
+      ],
+      "capabilities": [
+        "costos",
+        "presupuesto",
+        "benchmarks_bolivia"
+      ],
+      "skill_tokens": [
+        "cost_unit_actions",
+        "validate_cost_references"
+      ],
+      "mapped_block_ids": [
+        "f4.costos_unitarios"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f4_costos.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 25
+    },
+    {
+      "catalog_id": "F4.7",
+      "phase_id": "f4",
+      "title": "F4.7 — Presupuesto Acciones",
+      "objective": "Consolidar el presupuesto de acciones directas antes del presupuesto integral.",
+      "reads": [
+        "datos.f4.costos_unitarios"
+      ],
+      "writes": [
+        "datos.f4.presupuesto_acciones"
+      ],
+      "capabilities": [
+        "presupuesto",
+        "acciones",
+        "costeo_bottom_up"
+      ],
+      "skill_tokens": [
+        "consolidate_action_budget",
+        "validate_action_budget"
+      ],
+      "mapped_block_ids": [],
+      "source_refs": [
+        "src/formulador/services/fase46_presupuesto_service.py",
+        "src/formulador/ui/screens/fase47_presupuesto_screen.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 26
+    },
+    {
+      "catalog_id": "F5.1",
+      "phase_id": "f5",
+      "title": "F5.1 — Logframe UE",
+      "objective": "Construir el logframe operativo del proyecto a partir de objetivos e indicadores.",
+      "reads": [
+        "datos.f2.og_final",
+        "datos.f2.oes_finales",
+        "datos.f4.indicadores"
+      ],
+      "writes": [
+        "datos.f5.logframe"
+      ],
+      "capabilities": [
+        "marco_logico",
+        "logframe"
+      ],
+      "skill_tokens": [
+        "draft_logframe"
+      ],
+      "mapped_block_ids": [
+        "f5.logframe"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f5_logframe.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 27
+    },
+    {
+      "catalog_id": "F5.2",
+      "phase_id": "f5",
+      "title": "F5.2 — Matriz Actividades",
+      "objective": "Desplegar actividades, secuencia, hitos y resultados operativos.",
+      "reads": [
+        "datos.f5.logframe",
+        "datos.f4.costos_unitarios"
+      ],
+      "writes": [
+        "datos.f5.actividades"
+      ],
+      "capabilities": [
+        "marco_logico",
+        "actividades",
+        "cronograma_base"
+      ],
+      "skill_tokens": [
+        "draft_activities"
+      ],
+      "mapped_block_ids": [
+        "f5.actividades"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f5_actividades.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 28
+    },
+    {
+      "catalog_id": "F5.3",
+      "phase_id": "f5",
+      "title": "F5.3 — Costos Unitarios Proyecto",
+      "objective": "Integrar los costos del proyecto completo por actividad y categoria UE.",
+      "reads": [
+        "datos.f5.actividades",
+        "datos.f4.costos_unitarios"
+      ],
+      "writes": [
+        "datos.f5.costos_unitarios"
+      ],
+      "capabilities": [
+        "presupuesto",
+        "integracion",
+        "costeo_bottom_up"
+      ],
+      "skill_tokens": [
+        "integrate_budget"
+      ],
+      "mapped_block_ids": [
+        "f5.costos_integrales"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f5_costos.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 29
+    },
+    {
+      "catalog_id": "F5.4",
+      "phase_id": "f5",
+      "title": "F5.4 — Presupuesto Integral",
+      "objective": "Cerrar el presupuesto total del proyecto y dejarlo listo para fases oficiales.",
+      "reads": [
+        "datos.f5.costos_unitarios"
+      ],
+      "writes": [
+        "datos.f5.presupuesto_integral"
+      ],
+      "capabilities": [
+        "presupuesto",
+        "integracion",
+        "cierre"
+      ],
+      "skill_tokens": [
+        "close_budget"
+      ],
+      "mapped_block_ids": [
+        "f5.costos_integrales"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f5_costos.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 30
+    },
+    {
+      "catalog_id": "F6.1",
+      "phase_id": "f6",
+      "title": "F6.1 — Matriz de Operacionalizacion",
+      "objective": "Crear la matriz detallada de operacionalizacion de VD y VIs.",
+      "reads": [
+        "datos.f2.vd_nombre",
+        "datos.f2.variables_independientes",
+        "datos.f4.indicadores"
+      ],
+      "writes": [
+        "datos.f6.matriz_operacionalizacion"
+      ],
+      "capabilities": [
+        "operacionalizacion",
+        "medicion_final",
+        "linea_base"
+      ],
+      "skill_tokens": [
+        "draft_operationalization_matrix",
+        "review_measurement_protocol"
+      ],
+      "mapped_block_ids": [
+        "f6.operacionalizacion"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f6_operacionalizacion.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 31
+    },
+    {
+      "catalog_id": "F7.1",
+      "phase_id": "f7",
+      "title": "F7.1 — Marco Logico Oficial A.2",
+      "objective": "Ensamblar el marco logico oficial A.2 para exportacion formal.",
+      "reads": [
+        "datos.f5.logframe",
+        "datos.f5.actividades",
+        "datos.f4.indicadores",
+        "datos.f4.costos_unitarios"
+      ],
+      "writes": [
+        "datos.f7.marco_logico"
+      ],
+      "capabilities": [
+        "marco_logico",
+        "oficial",
+        "excel"
+      ],
+      "skill_tokens": [
+        "assemble_official_logframe",
+        "validate_export_matrix"
+      ],
+      "mapped_block_ids": [
+        "f7.marco_logico"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f7_marco_logico.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 32
+    },
+    {
+      "catalog_id": "F8.1",
+      "phase_id": "f8",
+      "title": "F8.1 — Presupuesto A.3",
+      "objective": "Construir el presupuesto oficial A.3 bajo reglas de convocatoria.",
+      "reads": [
+        "datos.f5.presupuesto_integral",
+        "datos.f5.actividades"
+      ],
+      "writes": [
+        "datos.f8.presupuesto"
+      ],
+      "capabilities": [
+        "presupuesto_ue",
+        "oficial",
+        "a3"
+      ],
+      "skill_tokens": [
+        "build_official_budget",
+        "validate_budget_rules"
+      ],
+      "mapped_block_ids": [
+        "f8.presupuesto"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f8_presupuesto.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 33
+    },
+    {
+      "catalog_id": "F8.2",
+      "phase_id": "f8",
+      "title": "F8.2 — Gantt",
+      "objective": "Construir el cronograma Gantt definitivo del proyecto.",
+      "reads": [
+        "datos.f5.actividades",
+        "datos.f8.presupuesto"
+      ],
+      "writes": [
+        "datos.f8.gantt"
+      ],
+      "capabilities": [
+        "cronograma",
+        "gantt",
+        "duracion"
+      ],
+      "skill_tokens": [
+        "build_gantt",
+        "validate_gantt"
+      ],
+      "mapped_block_ids": [
+        "f8.gantt"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f8_gantt.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 34
+    },
+    {
+      "catalog_id": "F8.3",
+      "phase_id": "f8",
+      "title": "F8.3 — RRHH",
+      "objective": "Formalizar la tabla de RRHH y su consistencia presupuestaria.",
+      "reads": [
+        "datos.f8.gantt",
+        "datos.f8.presupuesto"
+      ],
+      "writes": [
+        "datos.f8.rrhh"
+      ],
+      "capabilities": [
+        "rrhh",
+        "presupuesto_ue",
+        "benchmarks_bolivia"
+      ],
+      "skill_tokens": [
+        "build_rrhh",
+        "validate_rrhh"
+      ],
+      "mapped_block_ids": [
+        "f8.rrhh"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f8_rrhh.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 35
+    },
+    {
+      "catalog_id": "F9.1",
+      "phase_id": "f9",
+      "title": "F9.1 — Ficha Legal A.4",
+      "objective": "Generar la ficha legal sin inventar datos de identidad o representacion.",
+      "reads": [
+        "datos.ong.datos",
+        "datos.ong.representante",
+        "datos.ong.fuente_texto"
+      ],
+      "writes": [
+        "datos.f9.ficha_legal"
+      ],
+      "capabilities": [
+        "legal",
+        "documentacion_final",
+        "no_hallucination"
+      ],
+      "skill_tokens": [
+        "draft_legal_ficha"
+      ],
+      "mapped_block_ids": [
+        "f9.ficha_legal"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f9_ficha_legal.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 36
+    },
+    {
+      "catalog_id": "F10.1",
+      "phase_id": "f10",
+      "title": "F10.1 — Ficha Financiera A.5",
+      "objective": "Generar la ficha financiera a partir de datos institucionales verificables.",
+      "reads": [
+        "datos.ong.datos"
+      ],
+      "writes": [
+        "datos.f10.ficha_financiera"
+      ],
+      "capabilities": [
+        "financiero",
+        "documentacion_final"
+      ],
+      "skill_tokens": [
+        "draft_financial_ficha"
+      ],
+      "mapped_block_ids": [
+        "f10.ficha_financiera"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f10_ficha_financiera.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 37
+    },
+    {
+      "catalog_id": "F11.1",
+      "phase_id": "f11",
+      "title": "F11.1 — Documento Interno Tesis",
+      "objective": "Construir el documento interno tipo tesis a partir de todo el upstream.",
+      "reads": [
+        "datos.f2.og_final",
+        "datos.f0.problema",
+        "datos.f2.solucion_final_texto",
+        "datos.f6.matriz_operacionalizacion",
+        "datos.f8.presupuesto"
+      ],
+      "writes": [
+        "datos.f11.tesis_metadata",
+        "datos.f11.tesis_docx_path"
+      ],
+      "capabilities": [
+        "redaccion_tesis",
+        "documentacion_final"
+      ],
+      "skill_tokens": [
+        "generate_thesis",
+        "review_thesis"
+      ],
+      "mapped_block_ids": [
+        "f11.1_tesis"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f11_1_tesis.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 38
+    },
+    {
+      "catalog_id": "F11.2",
+      "phase_id": "f11",
+      "title": "F11.2 — Documento Completo",
+      "objective": "Construir el documento completo de solicitud y su revision de compliance.",
+      "reads": [
+        "datos.f11.tesis_metadata",
+        "datos.f7.marco_logico",
+        "datos.f8.presupuesto",
+        "datos.f9.ficha_legal",
+        "datos.f10.ficha_financiera"
+      ],
+      "writes": [
+        "datos.f11.documento_parte2"
+      ],
+      "capabilities": [
+        "documentacion_final",
+        "aplicacion_completa"
+      ],
+      "skill_tokens": [
+        "generate_full_application",
+        "review_full_application"
+      ],
+      "mapped_block_ids": [
+        "f11.2_documento_completo"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f11_2_documento_completo.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 39
+    },
+    {
+      "catalog_id": "F11.3",
+      "phase_id": "f11",
+      "title": "F11.3 — Documento Sintesis",
+      "objective": "Construir la sintesis ejecutiva final a partir del documento completo.",
+      "reads": [
+        "datos.f11.documento_parte2"
+      ],
+      "writes": [
+        "datos.f11.documento_sintesis"
+      ],
+      "capabilities": [
+        "documentacion_final",
+        "sintesis",
+        "impacto"
+      ],
+      "skill_tokens": [
+        "generate_synthesis",
+        "review_synthesis"
+      ],
+      "mapped_block_ids": [
+        "f11.3_documento_sintesis"
+      ],
+      "source_refs": [
+        "src/formulador/blocks/formulador/block_f11_3_documento_sintesis.py",
+        "formulador/MAPA_ACTUAL.md"
+      ],
+      "order": 40
+    }
+  ]
+}
